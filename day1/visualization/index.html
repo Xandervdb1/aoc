@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dusty Shed · North Pole Railway</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./p5.min.js" defer></script>
+  <script src="./sketch.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="masthead"><span class="railway-mark" aria-hidden="true">NPR</span><p class="eyebrow">NORTH POLE RAILWAY<br><span>SUPPLY EXPEDITION · DAY 01</span></p><span class="departure">CHRISTMAS SUPPLIES<br><strong>Needed by December 12</strong></span></div>
+      <div class="heading"><h1>The Dusty Shed</h1><span id="status" class="status">Opening the shed</span></div>
+      <p class="intro">The old train is waiting. Search the shed, decipher the container labels, and find the six supplies the elves need to get moving.</p>
+    </header>
+
+    <section class="metrics" aria-label="Shed inventory progress">
+      <div><span>Containers checked</span><strong id="processed">—</strong></div>
+      <div><span>Types discovered</span><strong id="distinct">—</strong></div>
+      <div><span>Latest label</span><strong id="current">—</strong></div>
+      <div><span>Shed searched</span><strong id="progress">0%</strong></div>
+    </section>
+
+    <section class="shed-panel" aria-labelledby="shed-title">
+      <div class="panel-heading"><div><p class="eyebrow">WAREHOUSE & LOADING PLATFORM</p><h2 id="shed-title">A little order in the chaos.</h2></div><span id="cargo-status" class="cargo-status" aria-live="polite">Six supplies still to find</span></div>
+      <div class="controls">
+        <div class="buttons"><button id="play" class="primary" disabled>Start search</button><button id="step" disabled>Scan one</button><button id="reset" disabled>Reset</button></div>
+        <label class="speed">Search speed <input id="speed" type="range" min="10" max="1000" step="10" value="100"><output id="speed-value">100 crates / sec</output></label>
+      </div>
+      <div id="canvas-container" aria-label="Animated shed with six candidate supply stacks, a steam train, and a complete inventory chart"></div>
+      <div class="ledger-key"><span class="active">Latest container</span><span class="highest">Most common supplies</span><span class="lowest">Least common supplies</span></div>
+      <p id="inspection" class="inspection">Start searching, or scan a single container to inspect its label.</p>
+      <label class="timeline">Inventory position <input id="timeline" type="range" min="0" max="1" value="0" disabled><span id="position">0 / 0</span></label>
+    </section>
+
+    <section class="manifests" aria-label="Train cargo manifests">
+      <article class="manifest highest"><div class="manifest-top"><p class="eyebrow">CARGO MANIFEST · PART 1</p><span class="stamp">COMMON STOCK</span></div><h2>Gizmos, contraptions & apparatuses</h2><p class="manifest-note">The three most common IDs in the shed.</p><ol id="top-list"></ol><div class="result"><span>Multiply the three IDs</span><strong id="top-product">—</strong></div></article>
+      <article class="manifest lowest"><div class="manifest-top"><p class="eyebrow">CARGO MANIFEST · PART 2</p><span class="stamp">RARE STOCK</span></div><h2>Thingamabobs, thingamajigs & screws</h2><p class="manifest-note">The three least common IDs in the shed.</p><ol id="bottom-list"></ol><div class="result"><span>Multiply the three IDs</span><strong id="bottom-product">—</strong></div></article>
+    </section>
+    <footer><span>NORTH POLE RAILWAY · SHED INVENTORY</span><p>The six stacks show the current candidates. The ledger contains every ID. Once the inventory is complete, the elves load the selected supplies onto the train.</p></footer>
+    <p id="error" role="alert" hidden></p>
+  </main>
+</body>
+</html>

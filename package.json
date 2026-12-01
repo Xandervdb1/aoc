@@ -2,5 +2,8 @@
   "type": "module",
   "dependencies": {
     "dotenv": "^18.0.10"
+  },
+  "scripts": {
+    "visualize:day1": "node day1/visualization/server.js"
   }
 }
