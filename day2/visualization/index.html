@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fulminating Farmland · North Pole Railway</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./p5.min.js"></script>
+  <script type="module" src="./sketch.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="masthead"><span class="railway-mark" aria-hidden="true">NPR</span><p class="eyebrow">NORTH POLE RAILWAY<br><span>FIRST STOP · DAY 02</span></p><span class="dispatch">FARM OPERATIONS<br><strong>🌩️ harvest in progress</strong></span></div>
+      <div class="heading"><h1>Fulminating Farmland</h1><span id="status" class="status">Checking the robot</span></div>
+      <p class="intro">Storms overhead, rainbow waypoints underfoot. Follow the farm robot's program, then rearrange the same instructions to send it further.</p>
+    </header>
+
+    <section class="metrics" aria-label="Robot travel comparison">
+      <div><span>Instructions completed</span><strong id="processed">—</strong></div>
+      <div class="original"><span>Original distance</span><strong id="original-distance">0</strong><small id="original-total">—</small></div>
+      <div class="rearranged"><span>Rearranged distance</span><strong id="rearranged-distance">0</strong><small id="rearranged-total">—</small></div>
+      <div><span>Extra ground covered</span><strong id="gain">0</strong><small>after the same number of instructions</small></div>
+    </section>
+
+    <section class="farm-panel" aria-labelledby="farm-title">
+      <div class="panel-heading"><div><p class="eyebrow">ROBOT FIELD TRIAL</p><h2 id="farm-title">Same colors. A longer journey.</h2></div><label class="dataset">Program<span class="select-wrap"><select id="dataset" disabled><option value="input">Your puzzle input</option><option value="obbvb">Example · obbvb</option><option value="rybryb">Example · rybryb</option><option value="rainbow">Example · three rainbows</option></select></span></label></div>
+      <div class="controls"><div class="buttons"><button id="play" class="primary" disabled>Start robots</button><button id="step" disabled>One instruction</button><button id="reset" disabled>Reset</button></div><label class="speed">Speed<input id="speed" type="range" min="1" max="120" value="12"><output id="speed-value">12 instructions / sec</output></label></div>
+      <div id="canvas-container" aria-label="Stormy farm with two robots traveling along repeating rainbow waypoints"></div>
+      <p class="scene-note">Each route has its own moving camera. Compare the distance counters; the robots stay synchronized by instruction number.</p>
+      <label class="timeline">Program position<input id="timeline" type="range" min="0" max="1" value="0" disabled><span id="position">0 / 0</span></label>
+      <div class="palette" aria-label="Repeating waypoint order"><span style="--color:#ee7777">r · red</span><span style="--color:#eeb36c">o · orange</span><span style="--color:#e5d97d">y · yellow</span><span style="--color:#97c99b">g · green</span><span style="--color:#83b9e8">b · blue</span><span style="--color:#c4a0e3">v · violet</span></div>
+    </section>
+
+    <section class="programs" aria-label="Instruction tapes">
+      <article class="program original"><p class="eyebrow">PART 1 · THE ORIGINAL PROGRAM</p><h2 id="original-move">Waiting at red</h2><p id="original-explanation" class="explanation">The robot always visits the next waypoint of the requested color.</p><div id="original-tape" class="tape" aria-label="Upcoming original instructions"></div><div class="result"><span>Complete route distance</span><strong id="original-answer">—</strong></div></article>
+      <article class="program rearranged"><p class="eyebrow">PART 2 · THE ELVES' REARRANGEMENT</p><h2 id="rearranged-move">Waiting at red</h2><p id="rearranged-explanation" class="explanation">Choose the furthest next waypoint from the colors still available.</p><div id="rearranged-tape" class="tape" aria-label="Upcoming rearranged instructions"></div><div class="result"><span>Complete route distance</span><strong id="rearranged-answer">—</strong></div></article>
+    </section>
+    <section class="remaining-panel" aria-labelledby="remaining-title"><div><p class="eyebrow">THE KEYBOARD IS BROKEN</p><h2 id="remaining-title">Colors still available to rearrange</h2><p>Every original instruction must be used exactly once. A repeated color travels a full six-waypoint cycle.</p></div><div id="remaining" class="remaining" aria-label="Remaining counts by color"></div></section>
+    <p id="error" role="alert" hidden></p>
+    <footer><span>NORTH POLE RAILWAY · FARM DISPATCH</span><p>The colored posts repeat forever. Both robots start at red. Watering and weeding continue while the elves collect 🌩️ for the train.</p></footer>
+  </main>
+</body>
+</html>
